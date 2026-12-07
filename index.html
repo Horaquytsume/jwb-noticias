@@ -393,7 +393,7 @@ function buscarComIA(){
   var icone = document.getElementById("icone-atualizar");
   btn.disabled = true; icone.classList.add("spin");
   var prompt = "Liste 6 notícias recentes e reais do Brasil e do mundo, uma de cada categoria: Brasil, Mundo, Economia, Tecnologia, Esporte, Concursos Públicos. Responda SOMENTE com um array JSON, sem markdown, no formato: [{\"categoria\":\"...\",\"regiao\":\"...\",\"titulo\":\"...\",\"resumo\":\"...\",\"conteudo\":\"...\"}] com conteudo de 2 parágrafos separados por <br><br>.";
-  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": chaveGemini },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
