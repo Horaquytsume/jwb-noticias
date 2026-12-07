@@ -1,0 +1,41 @@
+{
+  "total": 9,
+  "categorias": [
+    {
+      "nome": "Concursos Públicos",
+      "total": 4
+    },
+    {
+      "nome": "Política",
+      "total": 2
+    },
+    {
+      "nome": "Brasil",
+      "total": 3
+    },
+    {
+      "nome": "Mundo",
+      "total": 3
+    },
+    {
+      "nome": "Economia",
+      "total": 3
+    },
+    {
+      "nome": "Tecnologia",
+      "total": 3
+    },
+    {
+      "nome": "Esporte",
+      "total": 2
+    },
+    {
+      "nome": "Entretenimento",
+      "total": 2
+    },
+    {
+      "nome": "Ciência",
+      "total": 2
+    }
+  ]
+}
