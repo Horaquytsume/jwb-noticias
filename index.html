@@ -397,7 +397,7 @@ function buscarComIA(){
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": chaveGemini },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-  }).then(function(r){ return r.json(); }).then(function(data){
+  }).then(function(r){ return r.json().then(function(data){ if(!r.ok){ var m = data && data.error && data.error.message ? data.error.message : ""; throw new Error("Erro " + r.status + (m ? ": " + m : "")); } return data; }); }).then(function(data){
     var texto = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text;
     if (!texto) throw new Error("sem resposta");
     var ini = texto.indexOf("["), fim = texto.lastIndexOf("]");
@@ -411,8 +411,8 @@ function buscarComIA(){
     });
     categoriaAtiva = "Todas"; renderCategorias(); filtrarNoticias();
     mostrarToast(novas.length + " notícias novas adicionadas pela IA.");
-  }).catch(function(){
-    mostrarToast("A IA não respondeu. Confira a chave e sua conexão.");
+  }).catch(function(e){
+    mostrarToast("A IA não respondeu. " + (e && e.message ? e.message : "Confira a chave e sua conexão."));
   }).finally(function(){
     btn.disabled = false; icone.classList.remove("spin");
   });
