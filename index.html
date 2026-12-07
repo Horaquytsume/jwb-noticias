@@ -181,7 +181,7 @@
     <div class="capa-txt">
       <span class="ao-vivo"><i></i> Ao vivo • Brasil e Mundo</span>
       <h2>Estúdio JWB Notícias</h2>
-      <p>Brasil, mundo, economia, tecnologia, esporte e concursos — edição de 07/12/2026</p>
+      <p id="edicao-capa">Brasil, mundo, economia, tecnologia, esporte e concursos — edição de 07/12/2026</p>
     </div>
   </div>
 </section>
@@ -210,7 +210,7 @@
 </main>
 
 <footer class="wrap rodape">
-  <p>JWB Notícias • Painel de notícias do Brasil e do mundo • Edição de 07/12/2026</p>
+  <p id="edicao-rodape">JWB Notícias • Painel de notícias do Brasil e do mundo • Edição de 07/12/2026</p>
 </footer>
 
 <!-- MODAL DE LEITURA -->
@@ -425,6 +425,23 @@ document.addEventListener("keydown", function(e){
 
 renderCategorias();
 filtrarNoticias();
+
+// Atualização automática diária: busca as notícias da API do JWB.
+// Se a API falhar, mantém as notícias embutidas nesta página.
+fetch("./api/noticias.json").then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); }).then(function(dados){
+  if (dados && dados.noticias && dados.noticias.length){
+    noticias = dados.noticias;
+    if (dados.atualizado_em){
+      var partes = String(dados.atualizado_em).split("-");
+      var dataBR = partes.length === 3 ? partes[2] + "/" + partes[1] + "/" + partes[0] : dados.atualizado_em;
+      var capa = document.getElementById("edicao-capa");
+      if (capa) capa.textContent = "Brasil, mundo, economia, tecnologia, esporte e concursos — edição de " + dataBR;
+      var rodape = document.getElementById("edicao-rodape");
+      if (rodape) rodape.textContent = "JWB Notícias • Painel de notícias do Brasil e do mundo • Edição de " + dataBR;
+    }
+    categoriaAtiva = "Todas"; renderCategorias(); filtrarNoticias();
+  }
+}).catch(function(){ /* mantém as notícias embutidas */ });
 </script>
 </body>
 </html>
