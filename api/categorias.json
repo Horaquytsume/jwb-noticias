@@ -3,11 +3,11 @@
   "categorias": [
     {
       "nome": "Concursos Públicos",
-      "total": 4
+      "total": 3
     },
     {
       "nome": "Política",
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Brasil",
@@ -27,15 +27,15 @@
     },
     {
       "nome": "Esporte",
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Entretenimento",
-      "total": 2
+      "total": 3
     },
     {
       "nome": "Ciência",
-      "total": 2
+      "total": 3
     }
   ]
 }
