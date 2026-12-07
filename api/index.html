@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWB Notícias API</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #020617; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+  a { color: #38bdf8; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: #082f49; border: 1px solid rgba(14,165,233,.4); display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-weight: 900; font-size: 17px; }
+  h1 { font-size: 26px; color: #fff; letter-spacing: -.5px; }
+  .sub { color: #0ea5e9; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+  .badge { display: inline-block; background: #0c4a6e; color: #bae6fd; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .lead { color: #94a3b8; margin: 10px 0 24px; line-height: 1.6; }
+  h2 { color: #fff; font-size: 19px; margin: 32px 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2::before { content: ""; width: 4px; height: 20px; background: #0ea5e9; border-radius: 4px; display: inline-block; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .endpoint { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .endpoint code { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #7dd3fc; word-break: break-all; flex: 1; min-width: 200px; }
+  .endpoint p { color: #94a3b8; font-size: 13px; width: 100%; }
+  button { background: #0284c7; color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  button:hover { background: #0ea5e9; }
+  pre { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: #bae6fd; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1e293b; }
+  th { color: #7dd3fc; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  td { color: #cbd5e1; }
+  td:first-child { font-family: monospace; color: #7dd3fc; white-space: nowrap; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; border-radius: 20px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
+  .chip.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .news { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .news img { width: 100%; height: 150px; object-fit: cover; display: block; background: #020617; }
+  .news .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .news .cat { color: #0ea5e9; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+  .news h3 { color: #fff; font-size: 15px; line-height: 1.4; }
+  .news p { color: #94a3b8; font-size: 13px; line-height: 1.5; flex: 1; }
+  .news .meta { font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
+  .news .meta a { text-decoration: none; font-weight: 700; }
+  .status { color: #94a3b8; font-size: 14px; padding: 20px; text-align: center; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #1e293b; color: #64748b; font-size: 13px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">JWB</div>
+    <div>
+      <h1>JWB Notícias API <span class="badge">v1.0</span></h1>
+      <div class="sub">Inteligência Artificial</div>
+    </div>
+  </header>
+  <p class="lead">API pública com as notícias do painel JWB Notícias, em JSON. Qualquer site ou aplicativo pode buscar os dados abaixo — sem chave, sem cadastro. Abaixo tem uma prévia ao vivo das notícias servidas pela API.</p>
+
+  <h2>Endpoints</h2>
+  <div class="card endpoint">
+    <code id="url1">https://horaquytsume.github.io/jwb-noticias/api/noticias.json</code>
+    <button onclick="copiar('url1', this)">Copiar</button>
+    <p>Todas as notícias, com categorias e conteúdo completo.</p>
+  </div>
+  <div class="card endpoint">
+    <code id="url2">https://horaquytsume.github.io/jwb-noticias/api/categorias.json</code>
+    <button onclick="copiar('url2', this)">Copiar</button>
+    <p>Lista de categorias com a quantidade de notícias em cada uma.</p>
+  </div>
+
+  <h2>Como usar</h2>
+  <pre>const res = await fetch(
+  'https://horaquytsume.github.io/jwb-noticias/api/noticias.json'
+);
+const dados = await res.json();
+
+console.log(dados.total); // 24
+console.log(dados.noticias[0].titulo);
+
+// Filtrar por categoria
+const concursos = dados.noticias.filter(
+  n =&gt; n.categoria === 'Concursos Públicos'
+);</pre>
+
+  <h2>Campos de cada notícia</h2>
+  <div class="card" style="padding:4px 16px;">
+    <table>
+      <tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr>
+      <tr><td>id</td><td>número</td><td>Identificador da notícia</td></tr>
+      <tr><td>categoria</td><td>texto</td><td>Ex.: Concursos Públicos, Brasil, Mundo, Economia</td></tr>
+      <tr><td>regiao</td><td>texto</td><td>Brasil ou Mundo</td></tr>
+      <tr><td>titulo</td><td>texto</td><td>Título da notícia</td></tr>
+      <tr><td>resumo</td><td>texto</td><td>Resumo curto</td></tr>
+      <tr><td>data</td><td>texto</td><td>Hoje, Ontem ou a data</td></tr>
+      <tr><td>imagem</td><td>texto</td><td>Imagem em base64 (data URI), pronta para usar em &lt;img src&gt;</td></tr>
+      <tr><td>fonte</td><td>texto</td><td>URL da fonte original (quando houver)</td></tr>
+      <tr><td>conteudo</td><td>texto</td><td>Texto completo da notícia</td></tr>
+    </table>
+  </div>
+
+  <h2>Prévia ao vivo <span class="badge" id="contador">carregando...</span></h2>
+  <div class="chips" id="filtros"></div>
+  <div class="grid" id="grade"><div class="status">Carregando notícias da API...</div></div>
+
+  <footer>
+    Painel JWB Notícias: <a href="https://horaquytsume.github.io/jwb-noticias/">horaquytsume.github.io/jwb-noticias/</a><br>
+    Código-fonte: <a href="https://github.com/Horaquytsume/jwb-noticias">github.com/Horaquytsume/jwb-noticias</a><br>
+    Conteúdo atualizado junto com o painel JWB Notícias.
+  </footer>
+</div>
+
+<script>
+function copiar(id, btn) {
+  const texto = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(texto).then(() => {
+    const original = btn.innerText;
+    btn.innerText = 'Copiado!';
+    setTimeout(() => btn.innerText = original, 1500);
+  });
+}
+
+let todas = [];
+let filtroAtual = 'Todas';
+
+function render() {
+  const grade = document.getElementById('grade');
+  const lista = filtroAtual === 'Todas' ? todas : todas.filter(n => n.categoria === filtroAtual);
+  document.getElementById('contador').innerText = lista.length + ' notícias';
+  if (!lista.length) { grade.innerHTML = '<div class="status">Nenhuma notícia nesta categoria.</div>'; return; }
+  grade.innerHTML = lista.map(n => `
+    <article class="news">
+      <img src="${n.imagem}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="body">
+        <span class="cat">${n.categoria}</span>
+        <h3>${n.titulo}</h3>
+        <p>${n.resumo}</p>
+        <div class="meta">
+          <span>${n.data} • ${n.regiao}</span>
+          ${n.fonte ? `<a href="${n.fonte}" target="_blank" rel="noopener">Ver na fonte →</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+fetch('./noticias.json')
+  .then(r => r.json())
+  .then(dados => {
+    todas = dados.noticias || [];
+    const cats = ['Todas', ...new Set(todas.map(n => n.categoria))];
+    document.getElementById('filtros').innerHTML = cats.map(c =>
+      `<button class="chip${c === 'Todas' ? ' active' : ''}" data-cat="${c}">${c}</button>`).join('');
+    document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      ch.classList.add('active');
+      filtroAtual = ch.dataset.cat;
+      render();
+    }));
+    render();
+  })
+  .catch(() => {
+    document.getElementById('grade').innerHTML = '<div class="status">Não foi possível carregar as notícias agora. Tente recarregar a página.</div>';
+    document.getElementById('contador').innerText = 'erro ao carregar';
+  });
+</script>
+</body>
+</html>
