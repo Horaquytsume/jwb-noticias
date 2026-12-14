@@ -428,7 +428,7 @@ filtrarNoticias();
 
 // Atualização automática diária: busca as notícias da API do JWB.
 // Se a API falhar, mantém as notícias embutidas nesta página.
-fetch("./api/noticias.json").then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); }).then(function(dados){
+fetch("./api/noticias.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); }).then(function(dados){
   if (dados && dados.noticias && dados.noticias.length){
     noticias = dados.noticias;
     if (dados.atualizado_em){
